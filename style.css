@@ -1,0 +1,207 @@
+/* nicolasroever.com
+   1. Colours and fonts   2. Basics   3. Header and footer
+   4. Home, top section   5. Sections and items   6. Phones */
+
+/* 1. Colours and fonts ------------------------------------------------ */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reenie Beanie";
+  src: url("fonts/reenie-beanie.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --paper: #ffffff;
+  --sheet: #f4f4f3;
+  --ink: #262628;
+  --ink-soft: #5a5a5e;
+  --line: #d9d9d6;
+  --text: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Reenie Beanie", "Bradley Hand", cursive;
+  /* page margin: grows on wide screens so the content stays 1120px wide */
+  --side: max(80px, calc((100vw - 1120px) / 2));
+}
+
+/* 2. Basics ----------------------------------------------------------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, figure { margin: 0; }
+p + p { margin-top: 16px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { font-family: var(--hand); font-weight: 400; letter-spacing: -.01em; }
+h1 { font-size: 144px; line-height: .78; }
+h2 { font-size: 72px; line-height: .9; }
+h3 { font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; padding: 8px 14px; background: var(--paper); z-index: 9; }
+
+/* 3. Header and footer ------------------------------------------------ */
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px var(--side);
+}
+.brand { display: flex; align-items: center; gap: 16px; font-size: 20px; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.site-header nav a { padding: 6px 0; text-decoration: none; }
+.site-header nav a:hover,
+.site-header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4em;
+}
+.site-footer { padding-block: 40px; color: var(--ink-soft); font-size: 16px; }
+.site-footer div { display: flex; gap: 28px; }
+
+/* 4. Home, top section ------------------------------------------------ */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  gap: 16px;
+  align-items: end;
+  padding: 24px var(--side) 0;
+}
+.hero h1 { white-space: nowrap; }
+.hero-text { align-self: center; padding-bottom: 40px; }
+.hero-text p { max-width: 21em; margin-top: 40px; font-size: 27px; line-height: 1.38; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+.portrait { position: relative; }
+.portrait img { width: 100%; height: auto; }
+.me { position: absolute; left: -98px; top: 64px; font: 400 40px/1 var(--hand); transform: rotate(-6deg); }
+.me::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 14px;
+  width: 86px;
+  height: 56px;
+  background: url("images/pencil-arrow.webp") center / 100% 100%;
+}
+
+/* 5. Sections and items ----------------------------------------------- */
+.page-title { padding: 40px var(--side) 72px; }
+.page-title h1 { font-size: 120px; }
+.page-title p { max-width: 32em; margin-top: 28px; font-size: 22px; line-height: 1.45; }
+
+/* A section. Add class "grey" for the grey ground with pencil lines. */
+.section { position: relative; padding: 80px var(--side); }
+.section > h2 { margin-bottom: 40px; }
+.grey { background: var(--sheet); }
+.grey::before, .grey::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: url("images/pencil-rule.webp") center / 100% 100%;
+}
+.grey::before { top: -13px; }
+.grey::after { bottom: -13px; }
+.underlined {
+  display: inline-block;
+  padding-bottom: 20px;
+  background: url("images/pencil-underline.webp") left bottom / 100% 22px no-repeat;
+}
+
+/* An item: picture on the left, text on the right */
+.item { display: grid; grid-template-columns: 250px minmax(0, 700px); gap: 80px; align-items: start; }
+.by { margin-top: 8px; color: var(--ink-soft); }
+.status { font-weight: 600; color: var(--ink); }
+.by + p { margin-top: 16px; }
+p + .links, .links { display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 600; }
+.item details { margin-top: 16px; }
+.item details + p { margin-top: 16px; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+summary:hover { text-decoration-thickness: 2px; }
+details p { margin-top: 16px; }
+
+.cover { position: relative; }
+.cover img { position: relative; width: 100%; height: auto; border: 1px solid var(--line); }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  background: url("images/pencil-hatch.webp") center / 100% 100%;
+}
+.doodle img { width: 230px; height: auto; }
+
+.wide-picture .item, .item.wide-picture { grid-template-columns: 440px minmax(0, 1fr); gap: 64px; align-items: center; }
+.framed { display: block; border: 20px solid transparent; border-image: url("images/pencil-frame.webp") 42 stretch; }
+.framed img { width: 100%; height: auto; }
+.cite { padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); font-size: 16px; overflow-wrap: anywhere; }
+
+.one-column { max-width: 760px; }
+.one-column p { font-size: 20px; }
+.one-column .lead { margin-bottom: 24px; font-size: 29px; line-height: 1.36; letter-spacing: -.01em; }
+
+.together { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 80px var(--side); }
+.together h2 { font-size: 92px; }
+.button {
+  display: inline-block;
+  padding: 20px 44px 22px;
+  font: 400 38px/1 var(--hand);
+  text-decoration: none;
+  white-space: nowrap;
+  background: url("images/pencil-box.webp") center / 100% 100%;
+}
+.button:hover { text-decoration: underline; }
+.contact-email { font-size: 30px; overflow-wrap: anywhere; }
+
+/* 6. Tablets and phones ----------------------------------------------- */
+@media (max-width: 1240px) {
+  :root { --side: 40px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 30vw; }
+  .hero h1 { font-size: 11.4vw; }
+  .item { gap: 56px; }
+  .item.wide-picture { grid-template-columns: 40vw minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 960px) {
+  .me { display: none; }
+}
+@media (max-width: 760px) {
+  :root { --side: 24px; }
+  h2 { font-size: 60px; }
+  h3 { font-size: 29px; }
+  .site-header { flex-wrap: wrap; gap: 14px; padding-block: 16px; }
+  .site-header nav { gap: 0 16px; font-size: 15px; }
+  .site-footer { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 8px; }
+  .hero h1 { font-size: 88px; white-space: normal; }
+  .hero-text { padding: 0; }
+  .hero-text p { margin-top: 24px; font-size: 21px; }
+  .portrait { justify-self: end; width: 272px; }
+  .me { display: block; left: -76px; top: 52px; font-size: 34px; }
+  .me::after { left: 36px; top: 12px; width: 62px; height: 42px; }
+  .page-title { padding-block: 16px 48px; }
+  .page-title h1 { font-size: 88px; }
+  .page-title p { font-size: 20px; }
+  .section { padding-block: 48px; }
+  .section > h2 { margin-bottom: 32px; }
+  .item, .item.wide-picture { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cover { width: 190px; }
+  .doodle img { width: 170px; }
+  .one-column p { font-size: 18px; }
+  .one-column .lead { font-size: 24px; }
+  .together { flex-wrap: wrap; padding-block: 48px; }
+  .together h2 { font-size: 72px; }
+  .contact-email { font-size: 21px; }
+}
