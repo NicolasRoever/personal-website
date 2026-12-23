@@ -20,7 +20,7 @@ Menu and footer are repeated in every page, so change them in all five (`404.htm
 ## Common changes
 
 - **New paper:** copy one `<article>` block in `research.html` to the place you want. Sections alternate between `class="section"` (white) and `class="section grey"`.
-- **New version of a paper:** replace the PDF in `papers/` with a file of the same name. The links stay the same.
+- **New version of a paper:** replace the PDF in `papers/` with a file of the same name. The links stay the same. If its first page changed, also replace the picture `images/paper-...jpg`.
 - **New book cover:** replace `images/book-cover.jpg` with a file of the same name.
 - **New photo of you:** replace `images/nicolas-roever.webp`, cut out, with a transparent background.
 
@@ -55,4 +55,8 @@ Do this last, when the new site looks right.
 
 ## Fonts
 
-Familjen Grotesk and Reenie Beanie, both under the SIL Open Font License. They are in `fonts/`, so the site loads nothing from Google.
+Familjen Grotesk and Reenie Beanie, both under the SIL Open Font License. They are stored inside `fonts.css`, so the site loads nothing from Google and the fonts also work when you open a page from the folder.
+
+## The handwritten hello
+
+“Hi, I’m Nicolas Roever.” on the home page is a drawing in `index.html` that writes itself when the page opens. Its text cannot be changed by typing. The speed is set by the `animation-delay` and `animation-duration` values of each stroke.
