@@ -157,6 +157,11 @@ details p { margin-top: 16px; }
 .framed img { width: 100%; height: auto; }
 .cite { padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); font-size: 16px; overflow-wrap: anywhere; }
 
+/* Impressum */
+.legal { max-width: 700px; overflow-wrap: break-word; }
+.legal h3 { margin: 36px 0 8px; font-size: 22px; }
+.legal h3:first-child { margin-top: 0; }
+
 .one-column { max-width: 760px; }
 .one-column p { font-size: 20px; }
 .one-column .lead { margin-bottom: 24px; font-size: 29px; line-height: 1.36; letter-spacing: -.01em; }

@@ -60,3 +60,7 @@ Familjen Grotesk and Reenie Beanie, both under the SIL Open Font License. They a
 ## The handwritten hello
 
 “Hi, I’m Nicolas Roever.” on the home page is a drawing in `index.html` that writes itself when the page opens. Its text cannot be changed by typing. The speed is set by the `animation-delay` and `animation-duration` values of each stroke.
+
+## Impressum
+
+`impressum.html` holds the Impressum and the privacy notice, linked in every footer. Update it when the address changes, or when you add embedded videos, analytics or a contact form.
